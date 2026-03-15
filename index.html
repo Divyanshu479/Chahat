@@ -4,16 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Chahat — A poetry portfolio where emotions turn into words.">
-<title>Chahat - Poetry Portfolio</title>
+<title>Chahat - Poetry Anthology</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('78ZunBZOpmrsKfZcQ');</script>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --rose:#E6A4B4;--rose2:#c4788e;--lav:#CDB4DB;--lav2:#a88ec0;
   --cream:#FFF7F5;--plum:#6D6875;--dark:#2B2B2B;--muted:#7a6e80;
   --card:rgba(255,255,255,0.72);--cb:rgba(230,164,180,0.22);
-  --sh:rgba(109,104,117,0.13);
+  --sh:rgba(109,104,117,0.13);--gold:#f2c883;
 }
 .dk{
   --cream:#130e18;--dark:#f0e8f5;--muted:#b8a8c8;--plum:#c0aed0;
@@ -29,7 +31,14 @@ section,nav,footer{position:relative;z-index:1}
 ::-webkit-scrollbar-thumb{background:var(--rose);border-radius:10px}
 nav{position:sticky;top:0;z-index:100;padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(255,247,245,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--cb);transition:background .4s}
 .dk nav{background:rgba(19,14,24,.85)}
-.nl{font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--rose);text-decoration:none}
+.nav-left{display:flex;align-items:center;gap:.6rem}
+.amb-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(196,120,142,.5);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);color:#8f3e57;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;line-height:1;transition:all .25s;flex-shrink:0;padding:0;box-shadow:0 4px 14px rgba(109,104,117,.18),0 0 0 1px rgba(255,255,255,.45) inset}
+.amb-btn:hover{background:rgba(255,255,255,.96);border-color:var(--rose);color:#a04461;transform:scale(1.1);box-shadow:0 7px 18px rgba(196,120,142,.28)}
+.amb-btn.playing{background:linear-gradient(135deg,rgba(230,164,180,.35),rgba(205,180,219,.35));border-color:var(--rose);color:#8a2e4d;box-shadow:0 8px 20px rgba(196,120,142,.3)}
+.dk .amb-btn{background:rgba(42,30,56,.9);border-color:rgba(240,232,245,.35);color:#f4d9e4;box-shadow:0 6px 16px rgba(0,0,0,.36)}
+.nl{font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--rose);text-decoration:none;position:relative}
+.nl::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:linear-gradient(90deg,var(--rose),var(--lav));transition:width .35s ease}
+.nl:hover::after{width:100%}
 .nls{display:flex;align-items:center;gap:1.6rem}
 .nls a{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);text-decoration:none;transition:color .2s;font-family:'Cormorant Garamond',serif}
 .nls a:hover{color:var(--rose)}
@@ -37,6 +46,15 @@ nav{position:sticky;top:0;z-index:100;padding:.85rem 2rem;display:flex;align-ite
 .dbtn:hover{background:rgba(230,164,180,.15);border-color:var(--rose)}
 #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem 4rem;background:linear-gradient(160deg,#FFF0F5 0%,#F5EFFE 45%,#FFF3EC 80%,#FFF7F5 100%);position:relative;overflow:hidden}
 .dk #hero{background:linear-gradient(160deg,#1a0f1e 0%,#150e20 45%,#1a1020 80%,#130e18 100%)}
+.hero-shell{position:relative;max-width:1100px;width:100%;padding:3.4rem 2.4rem 5rem;border-radius:2rem;background:linear-gradient(135deg,rgba(255,255,255,.56),rgba(255,255,255,.2));backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 65px rgba(109,104,117,.2),inset 0 1px 0 rgba(255,255,255,.65);overflow:hidden}
+.dk .hero-shell{background:linear-gradient(135deg,rgba(33,24,44,.72),rgba(18,13,28,.62));border-color:rgba(240,232,245,.2);box-shadow:0 32px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero-shell::before,.hero-shell::after{content:'';position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.hero-shell::before{width:340px;height:340px;top:-140px;left:-90px;background:radial-gradient(circle,rgba(230,164,180,.32),rgba(230,164,180,0) 68%)}
+.hero-shell::after{width:300px;height:300px;right:-90px;bottom:-130px;background:radial-gradient(circle,rgba(205,180,219,.35),rgba(205,180,219,0) 68%)}
+.dk .hero-shell::before{background:radial-gradient(circle,rgba(230,164,180,.22),rgba(230,164,180,0) 70%)}
+.dk .hero-shell::after{background:radial-gradient(circle,rgba(205,180,219,.26),rgba(205,180,219,0) 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(109,104,117,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(109,104,117,.08) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(0,0,0,0));pointer-events:none;z-index:0}
+.dk .hero-grid{background-image:linear-gradient(rgba(240,232,245,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(240,232,245,.08) 1px,transparent 1px)}
 .hf{position:absolute;inset:0;pointer-events:none;z-index:0}
 .hf span{position:absolute;left:var(--x);bottom:-12vh;font-size:clamp(1rem,2vw,1.8rem);color:var(--rose2);opacity:.36;filter:drop-shadow(0 8px 16px rgba(109,104,117,.18));animation:hff var(--d) linear infinite;animation-delay:var(--dl)}
 .hf span:nth-child(even){color:var(--lav2)}
@@ -47,20 +65,36 @@ nav{position:sticky;top:0;z-index:100;padding:.85rem 2rem;display:flex;align-ite
 .dk .hs{background:linear-gradient(90deg,rgba(205,180,219,0),rgba(205,180,219,.45),rgba(240,225,255,.78))}
 .dk .hs::before{color:#f0e8f5;text-shadow:0 0 10px rgba(240,225,255,.8),0 0 22px rgba(205,180,219,.6)}
 @keyframes hsm{0%{transform:translate3d(0,0,0) rotate(-28deg);opacity:0}10%{opacity:.9}42%{opacity:.9}62%{opacity:0}100%{transform:translate3d(132vw,-96vh,0) rotate(-28deg);opacity:0}}
-.hc{max-width:700px;margin:0 auto}
+.hc{max-width:760px;margin:0 auto}
 .hc,.sdot{position:relative;z-index:1}
-.hbadge{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose2);border:1px solid rgba(230,164,180,.4);border-radius:50px;padding:.35rem 1rem;margin-bottom:1.5rem;animation:up 1s ease .3s both}
+.hbadge{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose2);border:1px solid rgba(230,164,180,.4);border-radius:50px;padding:.35rem 1rem;margin-bottom:1.5rem;animation:up 1s ease .3s both;position:relative;overflow:hidden}
+.hbadge::after{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(230,164,180,.28),transparent);animation:bdgsh 5s ease 2s infinite}
+@keyframes bdgsh{0%{left:-100%}40%{left:170%}100%{left:170%}}
 .hname{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(4.5rem,13vw,8.5rem);line-height:.9;letter-spacing:-.02em;margin-bottom:1.1rem;animation:up 1s ease .55s both;color:var(--dark)}
-.hname span{color:var(--rose)}
+.hname span{color:var(--rose);text-shadow:0 0 22px rgba(230,164,180,.45)}
 .htag{font-size:clamp(.95rem,2vw,1.3rem);font-weight:300;font-style:italic;color:var(--muted);margin-bottom:.5rem;animation:up 1s ease .8s both}
 .htype{min-height:2em;font-size:1rem;color:var(--muted);margin-bottom:2.5rem;animation:up 1s ease 1s both}
 .hcur{display:inline-block;width:2px;height:.9em;background:var(--rose);margin-left:1px;vertical-align:middle;animation:cur .7s step-end infinite}
 @keyframes cur{50%{opacity:0}}
 .hbtns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;animation:up 1s ease 1.2s both}
-.bp{background:linear-gradient(135deg,var(--rose),var(--lav));color:#fff;padding:.85rem 2.2rem;border-radius:50px;text-decoration:none;font-family:'Playfair Display',serif;font-style:italic;font-size:.98rem;letter-spacing:.04em;box-shadow:0 6px 26px rgba(230,164,180,.42);transition:transform .25s,box-shadow .25s;border:none;cursor:pointer}
+.bp{background:linear-gradient(135deg,var(--rose),var(--lav));color:#fff;padding:.85rem 2.2rem;border-radius:50px;text-decoration:none;font-family:'Playfair Display',serif;font-style:italic;font-size:.98rem;letter-spacing:.04em;box-shadow:0 6px 26px rgba(230,164,180,.42);transition:transform .25s,box-shadow .25s;border:none;cursor:pointer;position:relative;overflow:hidden}
+.bp::before{content:'';position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:bpsh 3.8s ease 2.5s infinite}
+@keyframes bpsh{0%{left:-120%}100%{left:230%}}
 .bp:hover{transform:translateY(-3px);box-shadow:0 12px 38px rgba(230,164,180,.55)}
 .bo{background:transparent;color:var(--muted);padding:.85rem 1.8rem;border-radius:50px;font-family:'Playfair Display',serif;font-style:italic;font-size:.98rem;border:1px solid rgba(205,180,219,.55);transition:all .25s;cursor:pointer;text-decoration:none}
 .bo:hover{background:rgba(230,164,180,.12);border-color:var(--rose);color:var(--rose2)}
+.hmetrics{margin-top:2rem;display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;position:relative;z-index:1}
+.hmetric{display:flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border-radius:999px;background:rgba(255,255,255,.58);backdrop-filter:blur(8px);border:1px solid var(--cb);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);animation:up .7s ease both}
+.hmetric:nth-child(1){animation-delay:1.45s}
+.hmetric:nth-child(2){animation-delay:1.65s}
+.hmetric:nth-child(3){animation-delay:1.85s}
+.hmetric b{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--rose2);letter-spacing:0;text-transform:none}
+.hmetric i{font-style:normal;color:var(--gold)}
+.dk .hmetric{background:rgba(28,20,36,.72)}
+.hquote{margin:2rem auto 0;max-width:600px;padding:.8rem 1.6rem;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(230,164,180,.2);border-radius:.9rem;position:relative;z-index:1;animation:up 1s ease 2.1s both;display:flex;align-items:center;justify-content:center;gap:.25rem}
+.dk .hquote{background:rgba(28,20,36,.48)}
+.hquote em{font-family:'Playfair Display',serif;font-size:clamp(.84rem,1.3vw,.96rem);color:var(--muted);font-style:italic;line-height:1.65}
+.hqm{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--rose);opacity:.42;line-height:1;vertical-align:-.2em;flex-shrink:0}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 .sdot{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;animation:bob 2.5s ease infinite;opacity:.38}
 .sdot span{width:1px;height:38px;background:linear-gradient(to bottom,transparent,var(--rose))}
@@ -68,7 +102,8 @@ nav{position:sticky;top:0;z-index:100;padding:.85rem 2rem;display:flex;align-ite
 @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
 section{padding:5rem 1.5rem}
 .si{max-width:1080px;margin:0 auto}
-.sl{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.65rem}
+.sl{display:inline-flex;align-items:center;gap:.55rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.65rem}
+.sl::before,.sl::after{content:'';display:block;width:16px;height:1px;background:currentColor;opacity:.45;flex-shrink:0}
 .st{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(1.9rem,3.5vw,2.7rem);line-height:1.1;margin-bottom:.45rem;color:var(--dark)}
 .ss{font-size:1rem;font-weight:300;color:var(--muted);margin-bottom:2.8rem;max-width:500px;line-height:1.8}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
@@ -126,7 +161,7 @@ section{padding:5rem 1.5rem}
 .mov span{color:#fff;font-size:.84rem;font-style:italic;font-family:'Playfair Display',serif}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.8rem}
 .pcard{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--cb);border-radius:1.3rem;padding:2rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px var(--sh)}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px var(--sh),0 0 0 1.5px rgba(230,164,180,.32),0 0 32px rgba(230,164,180,.14)}
 .pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--lav))}
 .pcard::after{content:'"';position:absolute;top:.6rem;right:1.1rem;font-family:'Playfair Display',serif;font-size:4.5rem;color:var(--rose);opacity:.1;line-height:1}
 .pcat{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);margin-bottom:.65rem}
@@ -180,13 +215,17 @@ footer{background:#4a4550;color:rgba(255,247,245,.85);text-align:center;padding:
 .mttl{font-family:'Playfair Display',serif;font-style:italic;font-size:1.85rem;margin-bottom:1.4rem;line-height:1.2;color:var(--dark)}
 .mbdy{font-size:1.02rem;line-height:2.1;color:var(--muted);font-weight:300;white-space:pre-line}
 @media(max-width:750px){.pg{grid-template-columns:1fr;gap:2rem}.nls a:not(:last-child):not(.dbtn){display:none}}
-@media(max-width:500px){section{padding:3.5rem 1rem}.hname{font-size:clamp(3.5rem,17vw,5.5rem)}}
+@media(max-width:750px){.hero-shell{padding:2.8rem 1.3rem 4.6rem}}
+@media(max-width:500px){section{padding:3.5rem 1rem}.hname{font-size:clamp(3.5rem,17vw,5.5rem)}.hmetric{font-size:.69rem;padding:.38rem .72rem}}
 </style>
 </head>
 <body class="dk">
 <canvas id="gc"></canvas>
 <nav>
-  <a href="#hero" class="nl">Chahat</a>
+  <div class="nav-left">
+    <a href="#hero" class="nl">Chahat</a>
+    <button class="amb-btn" id="ambBtn" title="Play ambient music">♪</button>
+  </div>
   <div class="nls">
     <a href="#profile">About</a>
     <a href="#videos">Videos</a>
@@ -197,6 +236,8 @@ footer{background:#4a4550;color:rgba(255,247,245,.85);text-align:center;padding:
   </div>
 </nav>
 <section id="hero" style="position:relative">
+  <div class="hero-shell">
+  <div class="hero-grid" aria-hidden="true"></div>
   <div class="hf" aria-hidden="true">
     <span style="--x:4%;--dx:12vw;--d:15s;--dl:-1s">❀</span>
     <span style="--x:12%;--dx:-8vw;--d:17s;--dl:-7s">✿</span>
@@ -222,12 +263,19 @@ footer{background:#4a4550;color:rgba(255,247,245,.85);text-align:center;padding:
       <a href="#profile" class="bp">✦ Explore My Poetry</a>
       <a href="#videos" class="bo">Watch Videos</a>
     </div>
+    <div class="hmetrics">
+      <div class="hmetric"><i>✦</i> <b>40+</b> Poems</div>
+      <div class="hmetric"><i>✧</i> <b>20+</b> Video Reads</div>
+      <div class="hmetric"><i>✦</i> <b>100K+</b> Readers</div>
+    </div>
+    <div class="hquote"><span class="hqm">&ldquo;</span><em id="hq">Poetry is the way I breathe when the world forgets to give me air.</em><span class="hqm">&rdquo;</span></div>
   </div>
   <div class="sdot"><small>Scroll</small><span></span></div>
+  </div>
 </section>
 <section id="profile">
 <div class="si"><div class="pg">
-  <div class="rvl"><div class="pwrap"><div class="pf"><img class="pimg" src="images/cululul1.jpeg" alt="Portrait of Chahat" onerror="this.style.display='none';this.parentElement.classList.add('no-img')"></div><div class="pacc"></div></div></div>
+  <div class="rvl"><div class="pwrap"><div class="pf"><img class="pimg" src="images/cululu5.png" alt="Portrait of Chahat" onerror="this.style.display='none';this.parentElement.classList.add('no-img')"></div><div class="pacc"></div></div></div>
   <div class="pbio rvr">
     <span class="sl">About the Poet</span><h2 class="st">Hello, I'm Chahat</h2>
     <p>I am a poet, dreamer, and lover of quiet moments. My words find me in the stillness between heartbeats - in the spaces where feelings have no name yet.</p>
@@ -339,9 +387,10 @@ to a room that doesn't answer.</div><div class="pft"><span class="pau">— Chaha
 <div class="si">
   <div class="rv" style="text-align:center;margin-bottom:2.5rem"><span class="sl">Connect</span><h2 class="st">Leave a Message</h2><p class="ss" style="margin:0 auto">Tell Chahat what her poetry means to you.</p></div>
   <div class="mform rv">
-    <div class="fl"><label>Your Name</label><input id="mn" placeholder="Tell me your name..."></div>
+    <div class="fl"><label>Your Name</label><input id="mn" placeholder="Tell me your name..." autocomplete="name"></div>
+    <div class="fl"><label>Your Email <span style="opacity:.5;font-size:.7rem;text-transform:none;letter-spacing:0">(optional - so Chahat can reply)</span></label><input id="me" type="email" placeholder="your@email.com" autocomplete="email"></div>
     <div class="fl"><label>Your Message</label><textarea id="mm" placeholder="Share how her poetry touched your heart..."></textarea></div>
-    <button class="sbtn2" onclick="sm()">Send with Love ♡</button>
+    <button class="sbtn2" onclick="sm()" id="sbtn">Send with Love ♡</button>
     <div class="hrow" id="hr"></div>
   </div>
 </div>
@@ -421,11 +470,60 @@ function og(t){om('Poetry Art',t,'🖼️ Image coming soon.\n\nReplace this wit
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cm();});
 const RP=[{c:'Love',t:'Teri Yaad',b:'Teri yaad aati hai\nJaise subah ki pehli kiran\nJaise raat mein chaand ki roshni\nJaise aankhon mein neend\nAur sapnon mein tum.'},{c:'Longing',t:'Distance',b:'Distance is not the space\nbetween two bodies—\nit is the hush\nbefore your name\nleft my lips,\nstill warm.'},{c:'Hope',t:'Kal ka Sapna',b:'Kal ka sapna aaj bhi hai\nMeri aankhon mein sajda\nJaise phool khilte hain\nPatthar ki deewar mein bhi\nUmeed har pal jeeti hai.'},{c:'Night',t:'The Moon Writes',b:'The moon writes love letters\nin the language of tides.\nNo one reads them—\nbut the shore knows\nevery word by heart.'},{c:'Memory',t:'Baarish',b:'Baarish ke is mausam mein\nTumhari kami mahsoos hoti hai\nJaise har bund kehti hai\nWoh baat jo hum keh na sake.'},{c:'Solitude',t:'Soft Things',b:'Give me the soft things:\nthe light through curtains,\na letter never sent,\nyour name said quietly\nto a room that doesn\'t answer.'},{c:'Life',t:'Khamoshi',b:'Khamoshi bhi bolti hai\nApni hi ek zuban mein\nJab lafz khatam hote hain\nToh aankhein keh deti hain.'}];
 function rp(){const p=RP[Math.floor(Math.random()*RP.length)];om(p.c+' · Random Poem',p.t,p.b);}
-function sm(){const n=document.getElementById('mn').value.trim(),m=document.getElementById('mm').value.trim();if(!n||!m){alert('Please fill both fields ♡');return;}const row=document.getElementById('hr');row.innerHTML='';for(let i=0;i<8;i++){const h=document.createElement('span');h.className='hrt';h.textContent='♡';h.style.animationDelay=(i*.1)+'s';row.appendChild(h);}setTimeout(()=>{om('❤️ Thank you, '+n+'!','Message Received','Your words have been received with warmth.\n\nThank you for sharing your heart with Chahat.\n\n"Every kind word is a poem in itself."\n\n— Chahat ♡');document.getElementById('mn').value='';document.getElementById('mm').value='';},900);}
+function sm(){const n=document.getElementById('mn').value.trim(),m=document.getElementById('mm').value.trim(),e=document.getElementById('me').value.trim();if(!n||!m){alert('Please fill your name and message ♡');return;}const btn=document.getElementById('sbtn');btn.disabled=true;btn.textContent='Sending… ♡';const row=document.getElementById('hr');row.innerHTML='';for(let i=0;i<8;i++){const h=document.createElement('span');h.className='hrt';h.textContent='♡';h.style.animationDelay=(i*.1)+'s';row.appendChild(h);}const now=new Date();const timeStr=now.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});emailjs.send('service_1ed32eo','template_ynaek5a',{name:n,message:m,email:e||'(not provided)',time:timeStr,title:'Poetry Message'}).then(()=>{om('❤️ Thank you, '+n+'!','Message Received','Your words have been received with warmth.\n\nThank you for sharing your heart with Chahat.\n\n"Every kind word is a poem in itself."\n\n— Chahat ♡');document.getElementById('mn').value='';document.getElementById('mm').value='';document.getElementById('me').value='';}).catch(err=>{console.error('EmailJS error:',err);om('Oops!','Something went wrong','Your message could not be sent right now. Please try again or reach out on Instagram.\n\n@unsechah');}).finally(()=>{btn.disabled=false;btn.textContent='Send with Love ♡';});}
 function lp(b){b.classList.toggle('lk');b.textContent=b.classList.contains('lk')?'♥ Liked':'♡ Like';}
 const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.classList.contains('pcard')){const pl=e.target.querySelector('.plines');if(pl)setTimeout(()=>pl.classList.add('on'),320);}}});},{threshold:.1});
 document.querySelectorAll('.rv,.rvl,.rvr,.pcard').forEach(el=>ro.observe(el));
+const HQ=['Poetry is the way I breathe when the world forgets to give me air.','The rain knows what the heart refuses to say aloud.','Distance is the hush before your name left my lips, still warm.','Give me the soft things: the light through curtains, a letter never sent.','Some words are too heavy for the tongue — they live quietly in the chest.'];let hqi=0;const hqEl=document.getElementById('hq');function cycleHQ(){if(!hqEl)return;hqEl.style.opacity='0';setTimeout(()=>{hqi=(hqi+1)%HQ.length;hqEl.textContent=HQ[hqi];hqEl.style.opacity='1';},600);}hqEl&&(hqEl.style.transition='opacity .6s ease');setInterval(cycleHQ,5000);
 const vids=[...document.querySelectorAll('.vmedia')];
+// Ambient music player
+(function(){
+  const tracks=['songs/c1.mp3','songs/c2.mp3','songs/c3.mp3','songs/c4.mp3','songs/c5.mp3'];
+  const btn=document.getElementById('ambBtn');
+  const aud=new Audio();
+  const TARGET_VOL=0.06;
+  aud.volume=TARGET_VOL;
+  aud.preload='auto';
+  let idx=Math.floor(Math.random()*tracks.length);
+  let playing=false;
+  const pref=localStorage.getItem('amb');
+  function loadTrack(){
+    let next=Math.floor(Math.random()*tracks.length);
+    if(tracks.length>1&&next===idx)next=(next+1)%tracks.length;
+    idx=next;
+    aud.src=tracks[idx];
+  }
+  function syncBtn(){
+    btn.textContent=playing?'♫':'♩';
+    btn.title=playing?'Pause ambient music':'Play ambient music';
+    btn.classList.toggle('playing',playing);
+  }
+  function startPlay(){
+    aud.play().then(()=>{playing=true;syncBtn();}).catch(()=>{});
+  }
+  function stopPlay(){aud.pause();playing=false;syncBtn();}
+  aud.addEventListener('ended',()=>{loadTrack();aud.play().catch(()=>{});});
+  btn.addEventListener('click',()=>{
+    if(playing){stopPlay();localStorage.setItem('amb','off');}
+    else{if(!aud.src)aud.src=tracks[idx];aud.muted=false;startPlay();localStorage.setItem('amb','on');}
+  });
+  // Try immediate autoplay muted; unmute on first user interaction.
+  if(pref!=='off'){
+    aud.src=tracks[idx];
+    aud.muted=true;
+    startPlay();
+    const unlock=()=>{
+      if(localStorage.getItem('amb')==='off')return;
+      aud.muted=false;
+      aud.volume=TARGET_VOL;
+      if(aud.paused)startPlay();
+    };
+    document.addEventListener('pointerdown',unlock,{once:true});
+    document.addEventListener('keydown',unlock,{once:true});
+    document.addEventListener('touchstart',unlock,{once:true});
+  }
+  syncBtn();
+})();
 vids.forEach(v=>{
   v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v&&!o.paused)o.pause();});});
   v.addEventListener('pause',()=>{if(!v.ended&&v.currentTime>0)v.currentTime=0;});
